@@ -143,11 +143,6 @@ std::wstring Owner::label() const {
 
 namespace {
 
-const std::vector<Json>& empty_items() {
-    static const std::vector<Json> none;
-    return none;
-}
-
 const Json& vcard_items(const Json& entity) {
     static const Json none;
     const Json& card = entity.get(L"vcardArray");

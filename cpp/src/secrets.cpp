@@ -720,7 +720,7 @@ public:
         free_slot = sym<void(__cdecl*)(void*)>("PK11_FreeSlot");
         authenticate = sym<int(__cdecl*)(void*, int, void*)>("PK11_Authenticate");
         sdr_decrypt = sym<int(__cdecl*)(SecItem*, SecItem*, void*)>("PK11SDR_Decrypt");
-        zfree = reinterpret_cast<void(__cdecl*)(SecItem*, int)>(GetProcAddress(lib_, "SECITEM_ZfreeItem"));   // optional
+        zfree = reinterpret_cast<void(__cdecl*)(SecItem*, int)>(reinterpret_cast<void (*)()>(GetProcAddress(lib_, "SECITEM_ZfreeItem")));   // optional
         if (!initialize || !shutdown || !internal_slot || !free_slot || !authenticate || !sdr_decrypt) {
             FreeLibrary(lib_);
             throw std::runtime_error("nss3.dll does not have the functions needed");
@@ -774,7 +774,7 @@ public:
 private:
     template <class F>
     F sym(const char* name) {
-        return reinterpret_cast<F>(GetProcAddress(lib_, name));
+        return reinterpret_cast<F>(reinterpret_cast<void (*)()>(GetProcAddress(lib_, name)));
     }
     std::wstring decrypt(const std::wstring& b64, bool& ok) {
         ok = true;

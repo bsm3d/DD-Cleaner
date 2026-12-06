@@ -987,7 +987,7 @@ static void save_screenshot() {
     HBITMAP bmp = CreateCompatibleBitmap(dc, w, h);
     SelectObject(mem, bmp);
     PrintWindow(g.hwnd, mem, PW_RENDERFULLCONTENT);
-    BITMAPINFOHEADER bi{sizeof(bi), w, -h, 1, 32, BI_RGB};
+    BITMAPINFOHEADER bi{sizeof(bi), w, -h, 1, 32, BI_RGB, 0, 0, 0, 0, 0};
     std::string pixels((std::size_t)w * h * 4, '\0');
     GetDIBits(mem, bmp, 0, h, pixels.data(), (BITMAPINFO*)&bi, DIB_RGB_COLORS);
     BITMAPFILEHEADER fh{0x4D42, (DWORD)(sizeof(fh) + sizeof(bi) + pixels.size()), 0, 0, (DWORD)(sizeof(fh) + sizeof(bi))};

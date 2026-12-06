@@ -58,19 +58,6 @@ std::wstring hex_of(const std::string& raw) {
     return out;
 }
 
-bool unhex(const std::wstring& text, std::string& out) {
-    if (text.size() % 2) return false;
-    out.clear();
-    for (std::size_t i = 0; i < text.size(); i += 2) {
-        std::wstring pair = text.substr(i, 2);
-        wchar_t* end = nullptr;
-        unsigned long v = wcstoul(pair.c_str(), &end, 16);
-        if (!end || *end) return false;
-        out.push_back((char)v);
-    }
-    return true;
-}
-
 const std::map<int, const wchar_t*>& start_type_sc() {
     static const std::map<int, const wchar_t*> m = {{0, L"boot"}, {1, L"system"}, {2, L"auto"}, {3, L"demand"}, {4, L"disabled"}};
     return m;
@@ -173,12 +160,6 @@ const std::vector<std::wstring>& strict_ids() {
 const std::set<std::wstring>& revertible() {
     static const std::set<std::wstring> s = {L"applied", L"failed"};
     return s;
-}
-
-std::vector<std::pair<std::wstring, std::wstring>> state_pairs(const Json& state_map) {
-    std::vector<std::pair<std::wstring, std::wstring>> out;
-    for (const auto& [k, v] : state_map.members()) out.emplace_back(k, v.dump());
-    return out;
 }
 
 }  // namespace

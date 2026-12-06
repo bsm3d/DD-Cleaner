@@ -223,7 +223,8 @@ static void test_tasks_and_wmi() {
     const HuntFinding* download = by_name(L"Download");
     CHECK(download && download->severity == SEV_SUSPICIOUS && has_flag(*download, L"hidden window"));
     CHECK(by_name(L"NoAction") == nullptr);
-    CHECK(check_tasks(judge, nullptr, never).size() >= 0);   // the real PowerShell call must simply work
+    check_tasks(judge, nullptr, never);   // the real PowerShell call must simply work (no exception)
+    CHECK(true);
 
     Json consumers = parse_json(LR"J([{"Kind":"CommandLineEventConsumer","Name":"Persist","Cmd":"cmd /c evil.bat","Exe":"","Script":""},
         {"Kind":"ActiveScriptEventConsumer","Name":"","Cmd":"","Exe":"","Script":"WScript.Echo 'x'"},

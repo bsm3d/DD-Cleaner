@@ -19,93 +19,12 @@ namespace dd {
 
 namespace {
 
-std::wstring fmt(const wchar_t* format, ...) {
-    va_list args;
-    va_start(args, format);
-    va_list copy;
-    va_copy(copy, args);
-    int n = _vscwprintf(format, copy);
-    va_end(copy);
-    std::wstring out;
-    if (n > 0) {
-        out.resize((std::size_t)n + 1);
-        vswprintf(out.data(), out.size(), format, args);
-        out.resize((std::size_t)n);
-    }
-    va_end(args);
-    return out;
-}
-
-// A PowerShell single-quoted literal
-std::wstring ps_quote(const std::wstring& value) {
-    std::wstring out = L"'";
-    for (wchar_t c : value) {
-        if (c == L'\'') out += L"''";
-        else out.push_back(c);
-    }
-    return out + L"'";
-}
-
 const std::wstring LSA_KEY = L"SYSTEM\\CurrentControlSet\\Control\\Lsa";
 const std::wstring WDIGEST_KEY = L"SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest";
 const std::wstring HVCI_KEY = L"SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity";
 const std::wstring NETBIOS_ROOT = L"SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces";
 const std::wstring UAC_KEY = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System";
 const unsigned long NETBIOS_DISABLED = 2;   // NetbiosOptions: 0 = from DHCP, 1 = enabled, 2 = disabled
-const wchar_t* HKCU_NOTE =
-    L" (Setting read from the profile of the user who launched the app as administrator; if elevation used a different account, this profile may differ "
-    L"from the logged-on session.)";
-
-bool netbios_iface(const std::wstring& name) {
-    static const std::wregex re(LR"(^Tcpip_\{[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\}$)");
-    return std::regex_match(name, re);
-}
-
-bool local_sid(const std::wstring& sid) {
-    static const std::wregex re(LR"(^S-1-5-21(-\d+)+$)");
-    return std::regex_match(sid, re);
-}
-
-bool safe_service_name(const std::wstring& n) {
-    static const std::wregex re(LR"(^[A-Za-z0-9_.-]+$)");
-    return std::regex_match(n, re);
-}
-
-std::string dword_bytes(unsigned long v) { return std::string(reinterpret_cast<const char*>(&v), 4); }
-std::string qword_bytes(unsigned long long v) { return std::string(reinterpret_cast<const char*>(&v), 8); }
-std::string string_bytes(const std::wstring& s) { return std::string(reinterpret_cast<const char*>(s.c_str()), (s.size() + 1) * sizeof(wchar_t)); }
-
-std::wstring hex_of(const std::string& raw) {
-    wchar_t two[3];
-    std::wstring out;
-    for (unsigned char c : raw) {
-        swprintf(two, 3, L"%02x", c);
-        out += two;
-    }
-    return out;
-}
-
-bool unhex(const std::wstring& text, std::string& out) {
-    if (text.size() % 2) return false;
-    out.clear();
-    for (std::size_t i = 0; i < text.size(); i += 2) {
-        wchar_t* end = nullptr;
-        std::wstring pair = text.substr(i, 2);
-        unsigned long v = wcstoul(pair.c_str(), &end, 16);
-        if (!end || *end) return false;
-        out.push_back((char)v);
-    }
-    return true;
-}
-
-const std::map<int, const wchar_t*>& start_type_ps() {
-    static const std::map<int, const wchar_t*> m = {{0, L"Boot"}, {1, L"System"}, {2, L"Automatic"}, {3, L"Manual"}, {4, L"Disabled"}};
-    return m;
-}
-const std::map<int, const wchar_t*>& start_type_sc() {
-    static const std::map<int, const wchar_t*> m = {{0, L"boot"}, {1, L"system"}, {2, L"auto"}, {3, L"demand"}, {4, L"disabled"}};
-    return m;
-}
 
 }  // namespace
 

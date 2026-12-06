@@ -143,19 +143,19 @@ static void test_registry_delete() {
     for (const auto& e : by_key.entries) found_key |= e.is_key && e.key == base + L"\\child\\deeper";
     CHECK(found_key);
 
-    RegEntry core{L"HKLM", L"SOFTWARE\\Microsoft", L"", true};
+    RegEntry core{L"HKLM", L"SOFTWARE\\Microsoft", L"", true, L"", L"", L"", L""};
     CHECK(!registry_protected_reason(core).empty());
-    RegEntry outside{L"HKCU", L"System\\CurrentControlSet", L"", true};
+    RegEntry outside{L"HKCU", L"System\\CurrentControlSet", L"", true, L"", L"", L"", L""};
     CHECK(!registry_protected_reason(outside).empty());
-    RegEntry winlogon{L"HKLM", L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", L"Shell", false};
+    RegEntry winlogon{L"HKLM", L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", L"Shell", false, L"", L"", L"", L""};
     CHECK(!registry_protected_reason(winlogon).empty());
-    RegEntry bad_hive{L"HKCR", L"SOFTWARE\\x", L"", true};
+    RegEntry bad_hive{L"HKCR", L"SOFTWARE\\x", L"", true, L"", L"", L"", L""};
     CHECK(!registry_protected_reason(bad_hive).empty());
-    CHECK(registry_protected_reason(RegEntry{L"HKCU", base, L"", true}).empty());
+    CHECK(registry_protected_reason(RegEntry{L"HKCU", base, L"", true, L"", L"", L"", L""}).empty());
 
     // delete a value, then the whole tree: each with a backup
-    RegEntry value{L"HKCU", base, L"drop", false};
-    RegEntry tree{L"HKCU", base + L"\\child", L"", true};
+    RegEntry value{L"HKCU", base, L"drop", false, L"", L"", L"", L""};
+    RegEntry tree{L"HKCU", base + L"\\child", L"", true, L"", L"", L"", L""};
     RegDeleteResult r = delete_entries({core, value, tree}, folder);
     CHECK(r.deleted.size() == 2 && r.failed.size() == 1);
     CHECK(r.backups.size() == 2);

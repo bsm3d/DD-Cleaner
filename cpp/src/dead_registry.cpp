@@ -133,7 +133,7 @@ std::vector<RegEntry> dead_uninstall_entries() {
             });
             if (all_missing) {
                 found.push_back({base.hive, base.path + L"\\" + sub, L"", true, L"Uninstall entry",
-                                 L"Program, uninstaller and icon are gone (" + judged[0].path + L")", title});
+                                 L"Program, uninstaller and icon are gone (" + judged[0].path + L")", title, L""});
             }
         }
     }
@@ -151,7 +151,7 @@ std::vector<RegEntry> dead_app_paths() {
             Target t = check_target(find(text_values(key), L""));
             if (t.state == TargetState::Missing) {
                 found.push_back({base.hive, base.path + L"\\" + sub, L"", true, L"App Paths entry",
-                                 L"Program not found: " + t.path, sub});
+                                 L"Program not found: " + t.path, sub, L""});
             }
         }
     }
@@ -166,7 +166,7 @@ std::vector<RegEntry> dead_startup_entries() {
         for (const auto& [name, value] : text_values(key)) {
             Target t = check_target(value);
             if (t.state == TargetState::Missing) {
-                found.push_back({rp.hive, rp.path, name, false, L"Startup entry", L"Program not found: " + t.path, value});
+                found.push_back({rp.hive, rp.path, name, false, L"Startup entry", L"Program not found: " + t.path, value, L""});
             }
         }
     }
@@ -183,7 +183,7 @@ static void dead_value_names(const std::wstring& hive, const std::wstring& path,
         if (candidate.empty()) continue;
         Target t = check_target(L"\"" + candidate + L"\"");
         if (t.state == TargetState::Missing) {
-            found.push_back({hive, path, v.name, false, category, L"File not found: " + t.path, L""});
+            found.push_back({hive, path, v.name, false, category, L"File not found: " + t.path, L"", L""});
         }
     }
 }

@@ -515,7 +515,8 @@ std::map<std::wstring, CountryTraffic> by_country(const TrafficSnapshot& snap, i
                 ++unlocated;
                 continue;
             }
-            CountryTraffic& ct = countries.try_emplace(country, CountryTraffic{country}).first->second;
+            CountryTraffic& ct = countries[country];
+            ct.code = country;
             if (r.direction == L"In") ++ct.inbound;
             else ++ct.outbound;
             ct.apps.insert(app.process.label());

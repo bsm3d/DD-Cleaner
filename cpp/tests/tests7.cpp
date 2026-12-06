@@ -406,9 +406,8 @@ static void test_real_traffic() {
     Sleep(1200);
     TrafficSnapshot second = monitor.sample();
     CHECK(!first.apps.empty() && !second.apps.empty());
-    std::size_t rows = 0, internet = 0;
+    std::size_t internet = 0;
     for (const auto& [pid, app] : second.apps) {
-        rows += app.rows.size();
         for (const auto& r : app.rows) internet += r.remote_kind == L"Internet" && (r.direction == L"In" || r.direction == L"Out");
     }
     int unlocated = 0;

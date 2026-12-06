@@ -262,16 +262,16 @@ RegScan search_registry(const std::wstring& patterns, bool names, bool value_nam
         for (const RegValue& v : values) {
             std::wstring shown = v.shown.substr(0, 200);
             if (value_names && match(v.name, node.hive + L"\\" + node.path + L"\\" + v.name)) {
-                scan.entries.push_back({node.hive, node.path, v.name, false, L"Value name", L"Value name matches", shown});
+                scan.entries.push_back({node.hive, node.path, v.name, false, L"Value name", L"Value name matches", shown, L""});
             } else if (value_data && !v.shown.empty() && match(v.shown, v.shown)) {
-                scan.entries.push_back({node.hive, node.path, v.name, false, L"Value data", L"Value data matches", shown});
+                scan.entries.push_back({node.hive, node.path, v.name, false, L"Value data", L"Value data matches", shown, L""});
             }
         }
         std::vector<Node> subfolders;
         for (const auto& child : children) {
             std::wstring child_path = node.path + L"\\" + child;
             if (names && match(child, node.hive + L"\\" + child_path)) {
-                scan.entries.push_back({node.hive, child_path, L"", true, L"Key name", L"Key name matches", L""});
+                scan.entries.push_back({node.hive, child_path, L"", true, L"Key name", L"Key name matches", L"", L""});
             } else if (node.depth < 64) {
                 subfolders.push_back({node.hive, child_path, node.depth + 1});
             }
