@@ -23,6 +23,7 @@ ui_state.ini
 
 # Local tooling
 .claude/
+Screen shots/
 
 # C++ port
 cpp/build/
