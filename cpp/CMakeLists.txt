@@ -31,14 +31,14 @@ add_library(ddcore STATIC
     src/threat.cpp
     src/antivirus.cpp
     src/online.cpp src/audit.cpp src/audit_checks.cpp src/audit_engine.cpp src/tweaks.cpp src/secrets.cpp
-    src/json.cpp)
+    src/json.cpp src/update.cpp)
 target_include_directories(ddcore PUBLIC include)
 target_link_libraries(ddcore PUBLIC advapi32 shell32 ole32 crypt32 bcrypt version uuid winhttp psapi iphlpapi ws2_32 shlwapi sqlite3)
 
 add_executable(ddc src/main.cpp)
 target_link_libraries(ddc PRIVATE ddcore -static -municode)
 
-add_executable(ddcore_tests tests/tests.cpp tests/tests2.cpp tests/tests3.cpp tests/tests4.cpp tests/tests5.cpp tests/tests6.cpp tests/tests7.cpp tests/tests8.cpp tests/tests9.cpp tests/tests10.cpp tests/tests11.cpp tests/tests12.cpp tests/tests13.cpp)
+add_executable(ddcore_tests tests/tests.cpp tests/tests2.cpp tests/tests3.cpp tests/tests4.cpp tests/tests5.cpp tests/tests6.cpp tests/tests7.cpp tests/tests8.cpp tests/tests9.cpp tests/tests10.cpp tests/tests11.cpp tests/tests12.cpp tests/tests13.cpp tests/tests14.cpp)
 target_link_libraries(ddcore_tests PRIVATE ddcore -static)
 
 enable_testing()

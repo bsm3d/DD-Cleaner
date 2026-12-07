@@ -228,6 +228,7 @@ int run_online_tests();
 int run_audit_tests();
 int run_tweaks_tests();
 int run_secrets_tests();
+int run_update_tests();
 
 int main() {
     test_strings();
@@ -249,5 +250,6 @@ int main() {
     failures += run_audit_tests();
     failures += run_tweaks_tests();
     failures += run_secrets_tests();
+    failures += run_update_tests();
     return failures ? 1 : 0;
 }

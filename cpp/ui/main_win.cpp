@@ -15,6 +15,7 @@ void ui::register_all_pages() {
     build_antivirus_pages();
     build_hunt_pages();
     build_garbage_pages();
+    build_about_pages();
 }
 
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {

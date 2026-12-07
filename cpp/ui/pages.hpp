@@ -19,6 +19,7 @@ void build_network_pages();
 void build_hunt_pages();
 void build_antivirus_pages();
 void build_security_pages();
+void build_about_pages();
 
 // Actions that several pages use, defined by the page that owns them
 void scan_with_clamav(const std::vector<std::wstring>& paths);   // switches to the Antivirus group and scans
